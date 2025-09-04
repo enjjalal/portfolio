@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    /* ===== Global ===== */
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    section {
+      padding: 60px 0;
+    }
+    h1, h2, h3, h4, h5 {
+      margin-bottom: 1rem;
+    }
+
+    /* ===== Navbar ===== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .navbar .navbar-brand {
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+    .navbar-nav .nav-link {
+      font-weight: 500;
+    }
+
+    /* ===== About Section ===== */
+    .about-section {
+      text-align: center;
+      padding: 4rem 1rem;
+      background-color: #fff;
+    }
+    .about-section h1 {
+      font-size: 2.5rem;
+      margin-bottom: 2rem;
+      font-weight: 700;
+      color: #333;
+    }
+    .about-image img {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      border: 4px solid #ccc;
+      object-fit: cover;
+      margin-bottom: 1.5rem;
+    }
+    .about-text {
+      max-width: 600px;
+      margin: 0 auto;
+      font-size: 1.1rem;
+      line-height: 1.6;
+      color: #555;
+    }
+    .about-text p {
+      margin-bottom: 1.2rem;
+    }
+
+    /* ===== Projects Section ===== */
+    .projects-section {
+      text-align: center;
+      padding: 4rem 1rem;
+      background-color: #f8f9fa;
+    }
+    .projects-section h2 {
+      font-size: 2rem;
+      margin-bottom: 2rem;
+      font-weight: 700;
+      color: #333;
+    }
+    .projects-container {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+    .project-card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      width: 300px;
+      display: flex;
+      flex-direction: column;
+    }
+    .project-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+    .project-body {
+      padding: 1rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .project-body h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+      color: #222;
+    }
+    .project-body p {
+      font-size: 0.95rem;
+      color: #555;
+      margin-bottom: 1rem;
+    }
+    .project-links {
+      display: flex;
+      justify-content: space-around;
+    }
+    .project-links a {
+      text-decoration: none;
+      font-size: 0.9rem;
+      color: #007bff;
+      font-weight: 500;
+    }
+    .project-links a:hover {
+      text-decoration: underline;
+    }
+
+    /* ===== Skills Section ===== */
+    .skills-section {
+      padding: 4rem 1rem;
+      background-color: #fff;
+      text-align: center;
+    }
+    .skills-section h2 {
+      font-size: 2rem;
+      margin-bottom: 2rem;
+      font-weight: 700;
+      color: #333;
+    }
+    .skills-container {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+    .skill-card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+      text-align: center;
+      padding: 2rem 1rem;
+      width: 240px;
+      height: 400px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      transition: transform 0.2s ease-in-out;
+    }
+    .skill-card:hover {
+      transform: translateY(-5px);
+    }
+    .skill-card img {
+      display: block;
+      width: 220px;
+      height: 220px;
+      margin: 0 auto 1rem auto;
+      object-fit: contain;
+    }
+    .skill-card h5 {
+      font-size: 1.2rem;
+      margin-bottom: 0.75rem;
+      font-weight: 600;
+    }
+    .skill-card p {
+      font-size: 0.95rem;
+      color: #555;
+      margin-bottom: 1rem;
+      flex-grow: 1;
+    }
+    .skill-card a {
+      font-size: 0.9rem;
+      text-decoration: none;
+      color: #007bff;
+      font-weight: 500;
+    }
+    .skill-card a:hover {
+      text-decoration: underline;
+    }
+
+    /* ===== Certifications Section ===== */
+    .certifications-section {
+      padding: 4rem 1rem;
+      background-color: #f8f9fa;
+      text-align: center;
+    }
+    .certifications-section h2 {
+      font-size: 2rem;
+      margin-bottom: 2rem;
+      font-weight: 700;
+      color: #333;
+    }
+    .certifications-container {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+    .cert-card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+      text-align: center;
+      width: 240px;
+      height: 400px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      transition: transform 0.2s ease-in-out;
+      position: relative;
+    }
+    .cert-card:hover {
+      transform: translateY(-5px);
+    }
+    .cert-card > * {
+      position: relative;
+      top: -20px;
+    }
+    .cert-card img {
+      width: 220px;
+      height: 220px;
+      object-fit: contain;
+      margin: 0 auto 1rem auto;
+    }
+    .cert-card h5 {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+    .cert-card p {
+      font-size: 0.95rem;
+      color: #555;
+      margin-bottom: 1rem;
+      flex-grow: 1;
+    }
+    .cert-card button {
+      padding: 0.4rem 0;
+      width: calc(100% - 30px);
+      margin: 0 15px;
+      border: none;
+      background-color: #007bff;
+      color: #fff;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: background 0.2s;
+    }
+    .cert-card button:hover {
+      background-color: #0056b3;
+    }
+
+    /* ===== Contact Section ===== */
+    .contact-section {
+      background-color: #313030;
+      color: #fff;
+      padding: 4rem 1rem;
+    }
+    .contact-section h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 3rem;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 992px) {
+      .skill-card, .cert-card {
+        width: 45%;
+      }
+    }
+    @media (max-width: 576px) {
+      .skill-card, .cert-card {
+        width: 100%;
+      }
+      .contact-section .row {
+        flex-direction: column;
+        align-items: center !important;
+      }
+      .contact-section .col-12.col-md-4 {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        align-items: center !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== Navbar ===== -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">Transform Data into Actionable Insights</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" 
+      aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+        <li class="nav-item"><a class="nav-link" href="#certifications">Certifications</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== About Section ===== -->
+<section id="about" class="about-section">
+  <h1>About</h1>
+  <div class="about-image">
+    <img src="images/about.jpg" alt="Profile Picture">
+  </div>
+  <div class="about-text">
+    <p>I am a passionate data scientist with experience in data analytics, visualization, and predictive modeling. My work focuses on delivering actionable insights that help businesses make smarter, data-driven decisions.</p>
+    <p>With a strong background in both engineering and data science, I bring a unique perspective to solving complex challenges, combining technical expertise with creativity and problem-solving skills.</p>
+  </div>
+</section>
+
+<!-- ===== Projects Section ===== -->
+<section id="projects" class="projects-section">
+  <h2>Projects</h2>
+  <div class="projects-container">
+    <div class="project-card">
+      <img src="images/projects/1.jpg" alt="Project 1">
+      <div class="project-body">
+        <h3>Traffic & Weather Dashboard</h3>
+        <p>A live dashboard which combines Tomorrow.IO API for weather and tomtom API for traffic on GCP using a cloud function.</p>
+        <div class="project-links">
+          <a href="https://github.com/enjjalal/live-traffic-weather-dashboard?tab=readme-ov-file#readme">Blog Post</a>
+          <a href="https://github.com/enjjalal/live-traffic-weather-dashboard">Source Code</a>
+        </div>
+      </div>
+    </div>
+    <div class="project-card">
+      <img src="images/projects/2.jpg" alt="Project 2">
+      <div class="project-body">
+        <h3>E-Commerce Sales Dashboard</h3>
+        <p>A Dashboard with insights about sales of an e-commerce website.</p>
+        <div class="project-links">
+          <a href="https://github.com/enjjalal/ecommerce-sales-dashboard?tab=readme-ov-file#readme">Blog Post</a>
+          <a href="https://github.com/enjjalal/ecommerce-sales-dashboard/tree/main">Source Code</a>
+        </div>
+      </div>
+    </div>
+    <div class="project-card">
+      <img src="images/projects/3.jpg" alt="Project 3">
+      <div class="project-body">
+        <h3>Fraud Detection</h3>
+        <p>Real-time fraud detection with 92% precision and added SHAP-based explainability for transparency.</p>
+        <div class="project-links">
+          <a href="https://github.com/enjjalal/fraud-detection?tab=readme-ov-file#readme">Blog Post</a>
+          <a href="https://github.com/enjjalal/fraud-detection">Source Code</a>
+        </div>
+      </div>
+    </div>
+    <div class="project-card">
+      <img src="images/projects/4.jpg" alt="Project 4">
+      <div class="project-body">
+        <h3>Insurance Pricing</h3>
+        <p>Pricing using ML models and comparison and analysis in a Streamlit dashapp</p>
+        <div class="project-links">
+          <a href="https://github.com/enjjalal/insurance_pricing?tab=readme-ov-file#readme">Blog Post</a>
+          <a href="https://github.com/enjjalal/insurance_pricing">Source Code</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Skills Section ===== -->
+<section id="skills" class="skills-section">
+  <h2>Skills</h2>
+  <div class="skills-container">
+    <div class="skill-card">
+      <img src="images/skills/1.png" alt="Python">
+      <h5>Python</h5>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+      <a href="https://www.udemy.com/course/100-days-of-code/?utm_source=adwords&utm_medium=udemyads&utm_campaign=MX_FF-CONV_GB_Search-NB_Keyword_Alpha_la.EN_Google&campaigntype=Search&portfolio=GreatBritain&language=EN&product=Course&test=&audience=Keyword&topic=Python&priority=Alpha&funnel=Conversion&utm_content=&utm_term=_._ag_158764601497_._ad_696231525319_._kw_python+course+free_._de_c_._dm__._pl__._ti_kwd-298564862128_._li_1006661_._pd__._&matchtype=b&gad_source=1&gad_campaignid=21175133954&gbraid=0AAAAADROdO1zTF96NA7IvcH-L8887R0nm&gclid=CjwKCAjwiNXFBhBKEiwAPSaPCS2OwSLByc0r-WkwyF2J--jVBDaZuT2Lw74QkS_UDEFTYmt2hmaiOBoCvmAQAvD_BwE&couponCode=PMNVD2525">Link to course or bootcamp</a>
+    </div>
+    <div class="skill-card">
+      <img src="images/skills/2.png" alt="SQL">
+      <h5>SQL</h5>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+      <a href="https://www.udemy.com/course/the-complete-sql-bootcamp/?utm_source=adwords&utm_medium=udemyads&utm_campaign=MX_FF-CONV_GB_Search-NB_Keyword_Alpha_la.EN_Google&campaigntype=Search&portfolio=GreatBritain&language=EN&product=Course&test=&audience=Keyword&topic=SQL&priority=Alpha&funnel=Conversion&utm_content=&utm_term=_._ag_158764601937_._ad_719505207346_._kw_sql+course+free_._de_c_._dm__._pl__._ti_kwd-299370458118_._li_1006661_._pd__._&matchtype=b&gad_source=1&gad_campaignid=21175133954&gbraid=0AAAAADROdO1zTF96NA7IvcH-L8887R0nm&gclid=CjwKCAjwiNXFBhBKEiwAPSaPCXSXGeiatgU2wofJrHj4dKx8nUzPJh9h2EH5UR14kDoaYp2h2nAFWRoChTgQAvD_BwE&couponCode=PMNVD2525">Link to course or bootcamp</a>
+    </div>
+    <div class="skill-card">
+      <img src="images/skills/3.png" alt="Power BI">
+      <h5>Power BI</h5>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+      <a href="https://www.youtube.com/watch?v=I0vQ_VLZTWg&t=2s">Link to course or bootcamp</a>
+    </div>
+    <div class="skill-card">
+      <img src="images/skills/4.png" alt="Machine Learning">
+      <h5>Machine Learning</h5>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+      <a href="https://www.coursera.org/specializations/machine-learning-introduction?utm_medium=sem&utm_source=gg&utm_campaign=b2c_emea_machine-learning-introduction_stanford_ftcof_specializations_cx_dr_bau_gg_pmax_pr_gb_en_m_hyb_25-05_x&campaignid=22608050304&adgroupid=&device=c&keyword=&matchtype=&network=x&devicemodel=&creativeid=&assetgroupid=6579947985&targetid=&extensionid=&placement=&gad_source=1&gad_campaignid=22608087804&gbraid=0AAAAADdKX6aT3Fszva4LUClrBCwNtgecZ&gclid=CjwKCAjwiNXFBhBKEiwAPSaPCW1N2tJGzacT-FLRmcDA5OoMMwkaNIOOSLZTOMKKbg7UULoPt9XNXhoCjy4QAvD_BwE">Link to course or bootcamp</a>
+    </div>
+    <div class="skill-card">
+      <img src="images/skills/5.png" alt="Google Cloud">
+      <h5>Google Cloud</h5>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+      <a href="https://www.udemy.com/course/google-cloud-digital-leader-certification/?utm_source=adwords&utm_medium=udemyads&utm_campaign=Search_DSA_Prof_Beta_la.EN_cc.GB_Subs&campaigntype=Search&portfolio=GreatBritain&language=EN&product=Subs&test=&audience=DSA&topic=&priority=Beta&funnel=Conversion&utm_content=&utm_term=_._ag_187511132521_._ad_769665422108_._kw__._de_c_._dm__._pl__._ti_dsa-2436670172539_._li_1006661_._pd__._&matchtype=&gad_source=1&gad_campaignid=22900574819&gbraid=0AAAAADROdO32v3z1OVutsglNFdc3caGZd&gclid=CjwKCAjwiNXFBhBKEiwAPSaPCdrDjlAW57MkCIoq36AeEf5BF812hkVlTVop4jt_A1n39wmks4OPmRoC1XIQAvD_BwE&couponCode=PMNVD2525">Link to course or bootcamp</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Certifications Section ===== -->
+<section id="certifications" class="certifications-section">
+  <h2>Courses and Certifications</h2>
+  <div class="certifications-container">
+    <div class="cert-card">
+      <a href="https://www.coursera.org/account/accomplishments/verify/FD7HVHTUXHCF" target="_blank">
+        <img src="images/certifications/1.jpg" alt="Certification 1">
+      </a>
+      <!-- <h5>Improving Deep Neural Networks: Hyperparameter Tuning, Regularization and Optimization</h5> -->
+      <p>Improving Deep Neural Networks: Hyperparameter Tuning, Regularization and Optimization</p>
+      <button onclick="window.open('https://coursera.org/learn/deep-neural-network?utm_medium=sem&utm_source=gg&utm_campaign=b2c_emea_x_multi_ftcof_career-academy_cx_dr_bau_gg_pmax_gc_gb_en_m_hyb_25-04_x&campaignid=22490486852&adgroupid=&device=c&keyword=&matchtype=&network=x&devicemodel=&creativeid=&assetgroupid=6577627676&targetid=&extensionid=&placement=&gad_source=1&gad_campaignid=22483915359&gbraid=0AAAAADdKX6bHiYBdbSZZ8aoqFzi1dlhMQ&gclid=CjwKCAjwiNXFBhBKEiwAPSaPCRQuOGrdj7KhiM_PLtRkEvoZt1Dv_nv2wRgDKVORlNn5ffBsoycY6BoCtcAQAvD_BwE', '_blank')">Go to Course</button>
+    </div>
+    <div class="cert-card">
+      <a href="https://www.coursera.org/account/accomplishments/verify/D5NQJREEZDCF" target="_blank">
+        <img src="images/certifications/2.jpg" alt="Certification 2">
+      </a>
+      <!-- <h5>Course Title 2</h5> -->
+      <p>Neural Networks and Deep Learning</p>
+      <button onclick="window.open('https://coursera.org/learn/neural-networks-deep-learning?utm_medium=sem&utm_source=gg&utm_campaign=b2c_emea_x_multi_ftcof_career-academy_cx_dr_bau_gg_pmax_gc_gb_en_m_hyb_25-04_x&campaignid=22490486852&adgroupid=&device=c&keyword=&matchtype=&network=x&devicemodel=&creativeid=&assetgroupid=6577627676&targetid=&extensionid=&placement=&gad_source=1&gad_campaignid=22483915359&gbraid=0AAAAADdKX6ZY_TInLosAu9PolgqyL1PWZ&gclid=CjwKCAjwiNXFBhBKEiwAPSaPCcfZ6TkyAxVaHQslY8yyR5zQ3I6IFLxuCbL2FStuJSck1XZHF-GePhoCWXYQAvD_BwE', '_blank')">Go to Course</button>
+    </div>
+    <div class="cert-card">
+      <a href="https://www.coursera.org/account/accomplishments/verify/RBKFPLFH23AY" target="_blank">
+        <img src="images/certifications/3.jpg" alt="Certification 3">
+      </a>
+      <!-- <h5>Course Title 3</h5> -->
+      <p>Crash Course on Python</p>
+      <button onclick="window.open('https://coursera.org/learn/python-crash-course?utm_medium=sem&utm_source=gg&utm_campaign=b2c_emea_x_multi_ftcof_career-academy_cx_dr_bau_gg_pmax_gc_gb_en_m_hyb_25-04_x&campaignid=22490486852&adgroupid=&device=c&keyword=&matchtype=&network=x&devicemodel=&creativeid=&assetgroupid=6571531540&targetid=&extensionid=&placement=&gad_source=1&gad_campaignid=22483915359&gbraid=0AAAAADdKX6ZY_TInLosAu9PolgqyL1PWZ&gclid=CjwKCAjwiNXFBhBKEiwAPSaPCQRo7LkenL-8IoEJ-DyyhRdaIbvRN_JM7MdtVkeE7DPeuBuw5xRgshoCMXYQAvD_BwE', '_blank')">Go to Course</button>
+    </div>
+    <div class="cert-card">
+      <a href="https://www.coursera.org/account/accomplishments/verify/7EKR44DDDEJ5" target="_blank">
+        <img src="images/certifications/4.jpg" alt="Certification 4">
+      </a>
+      <!-- <h5>Course Title 4</h5> -->
+      <p>SQL for Data Science</p>
+      <button onclick="window.open('https://coursera.org/learn/sql-for-data-science?utm_medium=sem&utm_source=gg&utm_campaign=b2c_emea_x_multi_ftcof_career-academy_cx_dr_bau_gg_pmax_gc_gb_en_m_hyb_25-04_x&campaignid=22490486852&adgroupid=&device=c&keyword=&matchtype=&network=x&devicemodel=&creativeid=&assetgroupid=6577627676&targetid=&extensionid=&placement=&gad_source=1&gad_campaignid=22483915359&gbraid=0AAAAADdKX6ZY_TInLosAu9PolgqyL1PWZ&gclid=CjwKCAjwiNXFBhBKEiwAPSaPCeljNZIDR4eJkrArQvH_Wb_tiakgWl0hl1IPQ04HoaZtvtVPInlhPBoCrnUQAvD_BwE', '_blank')">Go to Course</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Contact Section ===== -->
+<section id="contact" class="contact-section">
+  <h2 class="text-center">Contact Me</h2>
+  <div class="container">
+    <div class="row justify-content-between align-items-center">
+      <div class="col-12 col-md-4 d-flex flex-column gap-3" style="margin-left:16.66%;">
+        <div class="d-flex align-items-center gap-2">
+          <img src="icons/mail.jpg" alt="Email" style="width:50px; height:50px;">
+          <span style="font-size:1.1rem;">enj_jalal@yahoo.com</span>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+          <img src="icons/phone.jpg" alt="Phone" style="width:50px; height:50px;">
+          <span style="font-size:1.1rem;">07983144461</span>
+        </div>
+      </div>
+      <div class="col-12 col-md-4 d-flex flex-column gap-3 align-items-end" style="margin-right:16.66%;">
+        <a href="https://www.linkedin.com/in/jalal-dakhelpour-ghoveifel-79283041/" target="_blank" 
+           class="d-flex align-items-center justify-content-center"
+           style="width:50px; height:50px; border-radius:50%; background-color:#d2cdd0;">
+          <img src="icons/linkedin.png" alt="LinkedIn" style="width:24px; height:24px;">
+        </a>
+        <a href="https://github.com/enjjalal/" target="_blank" 
+           class="d-flex align-items-center justify-content-center"
+           style="width:50px; height:50px; border-radius:50%; background-color:#d2cdd0;">
+          <img src="icons/github.png" alt="GitHub" style="width:24px; height:24px;">
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
